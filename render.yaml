@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: usami-relay
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node relay.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: RELAY_SECRET
+        sync: false
